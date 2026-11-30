@@ -6,5 +6,13 @@ const cursos = [
 
 function renderizarCursos(curso){
     const ficha = document.querySelector("article");
+    ficha.classList.add("curso");
+    ficha.dataset.nivel = curso.nivel;
+
+    const titulo = document.createElement("h2");
+    titulo.textContent = curso.titulo;
+
+    const estado = document.createElement("p");
+    
 }
 
