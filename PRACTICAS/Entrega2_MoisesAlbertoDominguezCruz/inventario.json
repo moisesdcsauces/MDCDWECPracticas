@@ -1,18 +1,48 @@
 [
   [
-    { "name": "piedra", "description": "Bloque de piedra común.", "quantity": 7, "maxStack": 64 },
-    { "name": "espada de diamante", "description": "Espada muy resistente y letal.", "quantity": 1, "maxStack": 1 },
+    {
+      "name": "piedra",
+      "description": "bloque de piedra común.",
+      "quantity": 64,
+      "maxStack": 64
+    },
+    {
+      "name": "espada de diamante",
+      "description": "espada muy resistente y letal.",
+      "quantity": 1,
+      "maxStack": 1
+    },
+    {
+      "name": "piedra",
+      "description": "bloque de piedra común.",
+      "quantity": 64,
+      "maxStack": 64
+    },
     null,
-    null,
-    { "name": "antorcha", "description": "Ilumina zonas oscuras.", "quantity": 16, "maxStack": 64 },
+    {
+      "name": "antorcha",
+      "description": "ilumina zonas oscuras.",
+      "quantity": 16,
+      "maxStack": 64
+    },
     null,
     null,
     null,
     null
   ],
   [
-    { "name": "piedra", "description": "Bloque de piedra común.", "quantity": 64, "maxStack": 64 },
-    { "name": "manzana", "description": "Recupera puntos de hambre.", "quantity": 5, "maxStack": 64 },
+    {
+      "name": "piedra",
+      "description": "bloque de piedra común.",
+      "quantity": 64,
+      "maxStack": 64
+    },
+    {
+      "name": "manzana",
+      "description": "recupera puntos de hambre.",
+      "quantity": 5,
+      "maxStack": 64
+    },
     null,
     null,
     null,
@@ -25,7 +55,12 @@
     null,
     null,
     null,
-    { "name": "pico de hierro", "description": "Herramienta para picar minerales.", "quantity": 1, "maxStack": 1 },
+    {
+      "name": "pico de hierro",
+      "description": "herramienta para picar minerales.",
+      "quantity": 1,
+      "maxStack": 1
+    },
     null,
     null,
     null,

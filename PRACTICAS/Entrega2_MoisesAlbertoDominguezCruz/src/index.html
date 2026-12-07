@@ -1,85 +1,123 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Entrega 2 Inventario Minecraft en DOM - MOI</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="main.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventario de Minecraft</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/main.js" defer></script>
 </head>
-
 <body>
-    <header>
-        <h1>Inventario de Minecraft</h1>
-        <div>
-            <button id="btnAbrirAnadir">Añadir al inventario</button>
-            <button id="btnAbrirEliminar" disabled>Eliminar unidades</button>
+  <header>
+    <h1>Inventario de Minecraft</h1>
+    <div>
+      <button id="btnAbrirAnadir" type="button">Añadir al inventario</button>
+      <button id="btnAbrirEliminar" type="button" disabled>Eliminar unidades</button>
+    </div>
+  </header>
+
+  <main id="inventario">
+    <h2>Barra de accesos rápidos</h2>
+    <div class="fila">
+      <div class="hueco vacio" data-fila="0" data-columna="0"><span class="nombre"></span><span class="cantidad"></span></div>
+      <div class="hueco vacio" data-fila="0" data-columna="1"><span class="nombre"></span><span class="cantidad"></span></div>
+      <div class="hueco vacio" data-fila="0" data-columna="2"><span class="nombre"></span><span class="cantidad"></span></div>
+      <div class="hueco vacio" data-fila="0" data-columna="3"><span class="nombre"></span><span class="cantidad"></span></div>
+      <div class="hueco vacio" data-fila="0" data-columna="4"><span class="nombre"></span><span class="cantidad"></span></div>
+      <div class="hueco vacio" data-fila="0" data-columna="5"><span class="nombre"></span><span class="cantidad"></span></div>
+      <div class="hueco vacio" data-fila="0" data-columna="6"><span class="nombre"></span><span class="cantidad"></span></div>
+      <div class="hueco vacio" data-fila="0" data-columna="7"><span class="nombre"></span><span class="cantidad"></span></div>
+      <div class="hueco vacio" data-fila="0" data-columna="8"><span class="nombre"></span><span class="cantidad"></span></div>
+    </div>
+
+    <h2>Inventario principal</h2>
+    <div class="fila">
+      <div class="hueco vacio" data-fila="1" data-columna="0"><span class="nombre"></span><span class="cantidad"></span></div>
+      <div class="hueco vacio" data-fila="1" data-columna="1"><span class="nombre"></span><span class="cantidad"></span></div>
+      <div class="hueco vacio" data-fila="1" data-columna="2"><span class="nombre"></span><span class="cantidad"></span></div>
+      <div class="hueco vacio" data-fila="1" data-columna="3"><span class="nombre"></span><span class="cantidad"></span></div>
+      <div class="hueco vacio" data-fila="1" data-columna="4"><span class="nombre"></span><span class="cantidad"></span></div>
+      <div class="hueco vacio" data-fila="1" data-columna="5"><span class="nombre"></span><span class="cantidad"></span></div>
+      <div class="hueco vacio" data-fila="1" data-columna="6"><span class="nombre"></span><span class="cantidad"></span></div>
+      <div class="hueco vacio" data-fila="1" data-columna="7"><span class="nombre"></span><span class="cantidad"></span></div>
+      <div class="hueco vacio" data-fila="1" data-columna="8"><span class="nombre"></span><span class="cantidad"></span></div>
+    </div>
+    <div class="fila">
+      <div class="hueco vacio" data-fila="2" data-columna="0"><span class="nombre"></span><span class="cantidad"></span></div>
+      <div class="hueco vacio" data-fila="2" data-columna="1"><span class="nombre"></span><span class="cantidad"></span></div>
+      <div class="hueco vacio" data-fila="2" data-columna="2"><span class="nombre"></span><span class="cantidad"></span></div>
+      <div class="hueco vacio" data-fila="2" data-columna="3"><span class="nombre"></span><span class="cantidad"></span></div>
+      <div class="hueco vacio" data-fila="2" data-columna="4"><span class="nombre"></span><span class="cantidad"></span></div>
+      <div class="hueco vacio" data-fila="2" data-columna="5"><span class="nombre"></span><span class="cantidad"></span></div>
+      <div class="hueco vacio" data-fila="2" data-columna="6"><span class="nombre"></span><span class="cantidad"></span></div>
+      <div class="hueco vacio" data-fila="2" data-columna="7"><span class="nombre"></span><span class="cantidad"></span></div>
+      <div class="hueco vacio" data-fila="2" data-columna="8"><span class="nombre"></span><span class="cantidad"></span></div>
+    </div>
+    <div class="fila">
+      <div class="hueco vacio" data-fila="3" data-columna="0"><span class="nombre"></span><span class="cantidad"></span></div>
+      <div class="hueco vacio" data-fila="3" data-columna="1"><span class="nombre"></span><span class="cantidad"></span></div>
+      <div class="hueco vacio" data-fila="3" data-columna="2"><span class="nombre"></span><span class="cantidad"></span></div>
+      <div class="hueco vacio" data-fila="3" data-columna="3"><span class="nombre"></span><span class="cantidad"></span></div>
+      <div class="hueco vacio" data-fila="3" data-columna="4"><span class="nombre"></span><span class="cantidad"></span></div>
+      <div class="hueco vacio" data-fila="3" data-columna="5"><span class="nombre"></span><span class="cantidad"></span></div>
+      <div class="hueco vacio" data-fila="3" data-columna="6"><span class="nombre"></span><span class="cantidad"></span></div>
+      <div class="hueco vacio" data-fila="3" data-columna="7"><span class="nombre"></span><span class="cantidad"></span></div>
+      <div class="hueco vacio" data-fila="3" data-columna="8"><span class="nombre"></span><span class="cantidad"></span></div>
+    </div>
+
+    <p id="mensajeEstado">Selecciona una casilla ocupada para eliminar unidades.</p>
+  </main>
+
+  <!-- DIALOG 1: AÑADIR AL INVENTARIO -->
+  <dialog id="dialogAnadir" aria-labelledby="tituloDialogAnadir">
+    <form id="formAnadir">
+      <h2 id="tituloDialogAnadir">Añadir al inventario</h2>
+
+      <div id="pasoNombre">
+        <label for="inputNombre">Nombre del objeto</label>
+        <input id="inputNombre" type="text" autocomplete="off">
+        <div class="botones-modal">
+          <button id="btnCancelar1" type="button">Cancelar</button>
+          <button id="btnContinuar" type="button" disabled>Continuar</button>
         </div>
-    </header>
+      </div>
 
-    <main>
-        <h2>Barra de acceso rapido</h2>
-        <table id="tablaRapida"></table>
+      <div id="pasoDetalles" hidden>
+        <p id="nombreSeleccionadoModal"></p>
 
-        <h2>Inventario principal</h2>
-        <table id="tablaPrincipal"></table>
+        <div id="camposObjetoNuevo" hidden>
+          <label for="inputDescripcion">Descripción</label>
+          <textarea id="inputDescripcion" rows="3"></textarea>
 
-        <p id="mensajeEstado">Selecciona una casilla ocupada para eliminar unidades.</p>
-    </main>
+          <label for="inputMaxStack">Máximo por stack</label>
+          <input id="inputMaxStack" type="number" min="1" max="64">
+        </div>
 
-    <dialog id="dialogAnadir">
-        <form id="formAnadir" method="dialog">
-            <h2>Añadir al inventario</h2>
+        <label for="inputCantidad">Cantidad a añadir</label>
+        <input id="inputCantidad" type="number" min="1">
 
-            <div id="pasoNombre">
-                <label for="inputNombre">Nombre del objeto</label>
-                <input type="text" id="inputNombre" autocomplete="off">
-                <p id="errorAnadir1" class="error-modal"></p>
-                <div class="botones-modal">
-                    <button type="button" id="btnCancelar1">Cancelar</button>
-                    <button type="button" id="btnContinuar">Continuar</button>
-                </div>
-            </div>
+        <div class="botones-modal">
+          <button id="btnCancelar2" type="button">Cancelar</button>
+          <button id="btnConfirmarAnadir" type="submit" disabled>Añadir</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
 
-            <div id="pasoDetalles" class="oculto">
-                <p id="tituloObjetoModal"></p>
+  <!-- DIALOG 2: ELIMINAR UNIDADES -->
+  <dialog id="dialogEliminar" aria-labelledby="tituloDialogEliminar">
+    <form id="formEliminar">
+      <h2 id="tituloDialogEliminar">Eliminar unidades</h2>
+      <p id="infoEliminar"></p>
 
-                <div id="camposObjetoNuevo" class="oculto">
-                    <label for="inputDescripcion">Descripción</label>
-                    <textarea id="inputDescripcion" rows="3"></textarea>
+      <label for="inputCantidadEliminar">Cantidad a eliminar</label>
+      <input id="inputCantidadEliminar" type="number" min="1">
 
-                    <label for="inputMaxStack">Máximo por stack</label>
-                    <input type="number" id="inputMaxStack" min="1" max="64">
-                </div>
-
-                <label for="inputCantidad">Cantidad a añadir</label>
-                <input type="number" id="inputCantidad" min="1">
-
-                <p id="errorAnadir2" class="error-modal"></p>
-                <div class="botones-modal">
-                    <button type="button" id="btnCancelar2">Cancelar</button>
-                    <button type="submit" id="btnConfirmarAnadir">Añadir</button>
-                </div>
-            </div>
-        </form>
-    </dialog>
-
-    <dialog id="dialogEliminar">
-        <form id="formEliminar" method="dialog">
-            <h2>Eliminar unidades</h2>
-            <p id="infoEliminar"></p>
-
-            <label for="inputCantidadEliminar">Cantidad a eliminar</label>
-            <input type="number" id="inputCantidadEliminar" min="1">
-
-            <p id="errorEliminar" class="error-modal"></p>
-            <div class="botones-modal">
-                <button type="button" id="btnCancelarEliminar">Cancelar</button>
-                <button type="submit">Eliminar</button>
-            </div>
-        </form>
-    </dialog>
+      <div class="botones-modal">
+        <button id="btnCancelarEliminar" type="button">Cancelar</button>
+        <button id="btnConfirmarEliminar" type="submit" disabled>Eliminar</button>
+      </div>
+    </form>
+  </dialog>
 </body>
-
 </html>
