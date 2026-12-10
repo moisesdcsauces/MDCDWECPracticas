@@ -1,35 +1,26 @@
 const TITLE = document.getElementById("titulo");
 const AUTHOR = document.getElementById("autor");
 const SUMMARY = document.getElementById("resumen");
+
+// Mostramos cada elemento (la referencia, no un texto), su tagName y su textContent
+console.log(TITLE);
+console.log("Etiqueta: " + TITLE.tagName);       // H1
+console.log("Contenido: " + TITLE.textContent);
+
+console.log(AUTHOR);
+console.log("Etiqueta: " + AUTHOR.tagName);      // P
+console.log("Contenido: " + AUTHOR.textContent);
+
+console.log(SUMMARY);
+console.log("Etiqueta: " + SUMMARY.tagName);     // P
+console.log("Contenido: " + SUMMARY.textContent);
+
+// "fecha" no existe: getElementById devuelve null.
+// Lo comprobamos antes de consultar sus propiedades.
 const DATE = document.getElementById("fecha");
 
-console.log("Titulo"+
-    "\n------------"+
-    "\nEtiqueta: " + TITLE.tagName +
-    "\nContenido: " + TITLE.textContent +
-    "\nElemento: " + TITLE);
-
-console.log("Autor"+
-    "\n------------"+
-    "\nEtiqueta: " + AUTHOR.tagName +
-    "\nContenido: " + AUTHOR.textContent +
-    "\nElemento: " + AUTHOR);
-
-
-console.log("Resumen"+
-    "\n------------"+
-    "\nEtiqueta: " + SUMMARY.tagName +
-    "\nContenido: " + SUMMARY.textContent +
-    "\nElemento: " + SUMMARY);
-
-if(DATE != null){
-
-    console.log("Fecha"+
-    "\n------------"+
-    "\nEtiqueta: " + DATE.tagName +
-    "\nContenido: " + DATE.textContent +
-    "\nElemento: " + DATE);
-    
-} else{
-    console.error("No se ha encontrado fecha");
+if (DATE === null) {
+    console.log("No se ha encontrado el elemento #fecha");
+} else {
+    console.log(DATE.tagName + ": " + DATE.textContent);
 }

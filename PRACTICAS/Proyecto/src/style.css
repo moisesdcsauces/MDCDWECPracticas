@@ -1,0 +1,9 @@
+body {
+  font-family: system-ui, sans-serif;
+  background: #eef3ec;
+  color: #18281a;
+}
+
+button {
+  padding: 8px 12px;
+}

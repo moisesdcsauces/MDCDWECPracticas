@@ -1,16 +1,26 @@
-const DOM_HIGHLIGHTS = document.querySelector(".destacado");
-const DOM_LI = DOM_HIGHLIGHTS.parentElement;
-const DOM_SECTION = DOM_HIGHLIGHTS.closest("section");
-const priLi = DOM_LI.previousElementSibling;
-const desLi = DOM_LI.nextElementSibling;
+// Solo el enlace destacado
+const DOM_HIGHLIGHT = document.querySelector("a.destacado");
 
-console.log("LI anterior: "+priLi.textContent.trim());
-console.log("LI posterior: "+desLi.textContent.trim());
+// Su li con parentElement y su section con closest()
+const DOM_LI = DOM_HIGHLIGHT.parentElement;
+const DOM_SECTION = DOM_HIGHLIGHT.closest("section");
+console.log(DOM_LI);
+console.log(DOM_SECTION);
 
-console.log("LI actual: "+DOM_LI.matches(".actual"));
+// li anterior y siguiente
+const prevLi = DOM_LI.previousElementSibling;
+const nextLi = DOM_LI.nextElementSibling;
+console.log("Anterior: " + prevLi.textContent.trim());  // HTML
+console.log("Siguiente: " + nextLi.textContent.trim()); // CSS
 
-console.log(DOM_SECTION.children);
+// ¿El li actual tiene la clase actual?
+console.log("¿Tiene la clase actual? " + DOM_LI.matches(".actual")); // true
 
-console.log(DOM_SECTION.childNodes);
+// children frente a childNodes del ul
+const DOM_UL = document.querySelector("#enlaces");
+console.log(DOM_UL.children);   // 3 elementos li
+console.log(DOM_UL.childNodes); // li + nodos de texto (espacios y saltos de línea)
 
-console.log(priLi.previousElementSibling);
+// El primer li no tiene un elemento anterior
+console.log(DOM_UL.firstElementChild.previousElementSibling); // null
+// previousElementSibling solo recorre hermanos que son elementos.

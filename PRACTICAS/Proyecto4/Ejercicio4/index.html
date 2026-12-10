@@ -10,6 +10,7 @@
 
 <body>
     <button id="open-task" type="button">Nueva tarea</button>
+
     <dialog id="task-dialog" aria-labelledby="dialog-title">
         <form id="task-form">
             <h2 id="dialog-title">Nueva tarea</h2>
@@ -19,6 +20,11 @@
             <button type="submit">Añadir</button>
         </form>
     </dialog>
+
+    <!-- 1. Lista debajo del dialog, visible al cargar -->
+    <ul id="tasks">
+        <li>Revisar DOM</li>
+    </ul>
 </body>
 
 </html>

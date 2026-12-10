@@ -1,15 +1,15 @@
-.aviso{
+.aviso {
     padding: 12px;
 }
 
-.oculto{
+.oculto {
     display: none;
 }
 
-.error{
-    color: pink;
+.correcto {
+    background-color: lightgreen;
 }
 
-.correcto{
-    background-color: lightgreen;
+.error {
+    background-color: pink;
 }

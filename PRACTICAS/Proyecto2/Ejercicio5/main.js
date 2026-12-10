@@ -1,31 +1,26 @@
-const elementosLista = document.querySelectorAll("#producto .caracteristicas li");
-const caracteristicas = Array.from(elementosLista).map(li => li.textContent);
-
-let producto = {
-    name: "Mochila",
-    description: "Mochila de clase",
-    price: 24.5,
-    characteristics: caracteristicas
+const producto = {
+    nombre: "Mochila",
+    descripcion: "Mochila de clase",
+    precio: 24.5,
+    caracteristicas: ["Ligero", "Resistente", "Reciclable"]
 };
 
-console.log(producto);
-
-
 function actualizarFicha() {
-    const nombreEl = document.querySelector("#producto .nombre");
-    const descripcionEl = document.querySelector("#producto .descripcion");
-    const precioEl = document.querySelector("#producto .precio");
-    const listaItemsEl = document.querySelectorAll("#producto .caracteristicas li");
+    const ficha = document.querySelector("#producto");
 
-    nombreEl.textContent = producto.name;
-    descripcionEl.textContent = producto.description;
+    ficha.querySelector(".nombre").textContent = producto.nombre;
+    ficha.querySelector(".descripcion").textContent = producto.descripcion;
+    ficha.querySelector(".precio").textContent = producto.precio.toFixed(2) + " €";
 
-    precioEl.textContent = producto.price.toFixed(2) + " €";
-
-    listaItemsEl.forEach((li, index) => {
-        li.textContent = (index + 1) + ". " + producto.characteristics[index];
+    // Usamos los textos del array, no los del HTML:
+    // así al repetir la función no se acumula la numeración.
+    const items = ficha.querySelectorAll(".caracteristicas li");
+    let numero = 1;
+    items.forEach((li) => {
+        li.textContent = numero + ". " + producto.caracteristicas[numero - 1];
+        numero++;
     });
 }
 
 actualizarFicha();
-actualizarFicha();
+actualizarFicha(); // Sigue mostrando 24.50 € y "1. Ligero", "2. Resistente"...
