@@ -36,7 +36,12 @@
       "quantity": 64,
       "maxStack": 64
     },
-    null,
+    {
+      "name": "casco de diamante",
+      "description": "Sirve para proteger la cabeza",
+      "quantity": 1,
+      "maxStack": 1
+    },
     null,
     {
       "name": "pico de hierro",
@@ -64,24 +69,14 @@
       "quantity": 64,
       "maxStack": 64
     },
-    {
-      "name": "piedra",
-      "description": "bloque de piedra común.",
-      "quantity": 64,
-      "maxStack": 64
-    },
+    null,
     {
       "name": "piedra",
       "description": "bloque de piedra común.",
       "quantity": 52,
       "maxStack": 64
     },
-    {
-      "name": "manzana",
-      "description": "recupera puntos de hambre.",
-      "quantity": 64,
-      "maxStack": 64
-    },
+    null,
     null,
     {
       "name": "pico de hierro",
