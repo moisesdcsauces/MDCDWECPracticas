@@ -1,6 +1,10 @@
 import http from "node:http";
 import { readFile, writeFile, rename } from "node:fs/promises";
 
+// Modo de la aplicacion (development, production, test o staging) y puerto
+const MODO = process.env.NODE_ENV ?? "development";
+const PUERTO = process.env.PORT ?? 3000;
+
 const archivoInventario = new URL("./inventario.json", import.meta.url);
 const archivoTemporal = new URL("./inventario.tmp", import.meta.url);
 
@@ -56,7 +60,10 @@ const recursos = {
 
 // Creacion del servidor
 const servidor = http.createServer(async (req, res) => {
-  console.log(req.method + " " + req.url);
+  // En desarrollo se muestra cada peticion; en produccion no, para no llenar el log
+  if (MODO === "development") {
+    console.log(req.method + " " + req.url);
+  }
   const ruta = req.url.split("?")[0];
 
   // Si piden leer el inventario con el metodo GET
@@ -95,7 +102,7 @@ const servidor = http.createServer(async (req, res) => {
   }
 });
 
-// Arrancar el servidor en el puerto 3000
-servidor.listen(3000, "127.0.0.1", () => {
-  console.log("Servidor funcionando en http://127.0.0.1:3000/");
+// Arrancar el servidor solo en el propio equipo: desde fuera se entra por el proxy de Apache
+servidor.listen(PUERTO, "127.0.0.1", () => {
+  console.log("Servidor en modo " + MODO + " funcionando en http://127.0.0.1:" + PUERTO + "/");
 });
