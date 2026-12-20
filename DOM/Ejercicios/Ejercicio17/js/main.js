@@ -2,18 +2,16 @@
 // Conserva la primera opción de #salas y elimina las demás. Recorre el array recibido en orden.
 // Por cada sala con plazas mayores que cero, crea un option cuyo value sea la propiedad id del objeto sala y cuyo texto siga el modelo «Azul (4)». Evita duplicados al repetir la llamada.
 function cargarSalas(salas) {
-    const select = document.querySelector('#salas');
-    const existentes = new Set(Array.from(select.options).map(option => option.value));
-
-    salas.forEach(sala => {
-        if (sala.plazas > 0 && !existentes.has(sala.id)) {
-            const option = document.createElement('option');
-            option.value = sala.id;
-            option.textContent = sala.nombre + ' (' + sala.plazas + ')';
-            select.appendChild(option);
-            existentes.add(sala.id);
+    const lista = document.querySelector('#salas');
+    while (lista.options.length > 1) lista.lastElementChild.remove();
+    for (const sala of salas) {
+        if (sala.plazas > 0) {
+            const opcion = document.createElement('option');
+            opcion.value = sala.id;
+            opcion.textContent = sala.nombre + ' (' + sala.plazas + ')';
+            lista.append(opcion);
         }
-    });
+    }
 }
 
 // Código proporcionado. No lo modifiques.
